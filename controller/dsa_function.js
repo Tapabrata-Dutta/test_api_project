@@ -1,9 +1,12 @@
 import mysql from "mysql2/promise"
+import dotenv from "dotenv"
+dotenv.config()
+
 const db = await mysql.createConnection({
-    host: "localhost",
-    user: "testUser",
-    password: "1234",
-    database: "project"
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB
 })
 // Get the data accordingly only need id for params
 
