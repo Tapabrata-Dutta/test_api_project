@@ -13,7 +13,7 @@ const db = await mysql.createConnection({
 export const getDsa = async (req, res) => {
     const { id } = req.params
     try {
-        
+
     const [checkId] = await db.execute(" SELECT id FROM dsaTable WHERE id =?", [id])
 
     if (checkId.length === 0) {
@@ -45,7 +45,7 @@ export const createDsa = async (req, res) => {
     if (!questino || !isSolve) {
         return res.status(400).json({
             status: false,
-            message: "Not filled all the attributes"
+            message: "You've not filled all the attributes"
         })
     }
     try {
