@@ -1,13 +1,14 @@
-import mysql from "mysql2/promise"
+import { db } from "../db/connection.js";
 import dotenv from "dotenv"
 dotenv.config()
 
-const db = await mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB
-})
+
+// const db = await mysql.createConnection({
+//     host: process.env.DB_HOST,
+//     user: process.env.DB_USER,
+//     password: process.env.DB_PASSWORD,
+//     database: process.env.DB
+// })
 
 // Inserting 
 
@@ -33,7 +34,7 @@ export const addApplication =  async (req, res) =>{
             "insert into applicationTable (company_name, apply, application_status) values (?, ?, ?)", [company, apply, sts]
         )
          }
-        if(result.affectedRows === 0){
+        if(result.length === 0){
             return res.status(404).json({
                 status: false, 
                 message: "Can't be inserted"
@@ -116,7 +117,7 @@ export const updateApplication = async (req, res) => {
             )
         }
 
-        if (result.affectedRows === 0) {
+        if (result.length === 0) {
             return res.status(404).json({
                 status: false,
                 message: "Can't update"
@@ -151,7 +152,7 @@ export const deleteApplication = async (req, res)=>{
         const [result] = await db.execute(
             "delete from applicationTable where id = ?", [id]
         )
-        if(result.affectedRows === 0){
+        if(result.length === 0){
         return res.status(404).json({
         status: false,
         message: "Id not found"
