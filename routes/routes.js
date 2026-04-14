@@ -4,9 +4,7 @@ import { addApplication, deleteApplication, getApplication, updateApplication } 
 const router = express.Router()
 // router.route("/user/getDsa").get(getDsa)
 // router.get("/user/getDsa/:id", getDsa);
-router.get("/user/Dsa/:id", (req, res, next) => {
-    next();
-}, getDsa);
+router.get("/user/dsa/:id", getDsa);
 router.route("/user/Dsa").post(createDsa)
 // router.route("/user/updateDsa").put(updateDsa) this is not the professional way
 router.route("/user/Dsa/:id").put(updateDsa)

@@ -2,14 +2,6 @@ import { db } from "../db/connection.js";
 import dotenv from "dotenv"
 dotenv.config()
 
-
-// const db = await mysql.createConnection({
-//     host: process.env.DB_HOST,
-//     user: process.env.DB_USER,
-//     password: process.env.DB_PASSWORD,
-//     database: process.env.DB
-// })
-
 // Inserting 
 
 export const addApplication =  async (req, res) =>{
@@ -61,7 +53,7 @@ export const addApplication =  async (req, res) =>{
 export const getApplication = async (req, res) =>{
     const { id } = req.params
     if(!id){
-        return res.status(404).json({
+        return res.status(400).json({
             status: false,
             message: "Id is not found"
         })
@@ -70,7 +62,7 @@ export const getApplication = async (req, res) =>{
         const [result] = await db.execute(
             "select * from applicationTable where id = ?", [id]
         )
-        if(result.affectedRows === 0)
+        if(result.length === 0)
         {
             return res.status(404).json({
                 status: false, 
@@ -96,7 +88,7 @@ export const updateApplication = async (req, res) => {
     const { apply, sts } = req.body
 
     if (!id) {
-        return res.status(404).json({
+        return res.status(400).json({
             status: false,
             message: "Id is not found"
         })
@@ -143,7 +135,7 @@ export const updateApplication = async (req, res) => {
 export const deleteApplication = async (req, res)=>{
     const {id} = req.params
     if(!id){
-        return res.status(404).json({
+        return res.status(400).json({
             status: false, 
             message: "Id is required"
         })
@@ -152,7 +144,7 @@ export const deleteApplication = async (req, res)=>{
         const [result] = await db.execute(
             "delete from applicationTable where id = ?", [id]
         )
-        if(result.length === 0){
+        if(result.affectedRows === 0){
         return res.status(404).json({
         status: false,
         message: "Id not found"

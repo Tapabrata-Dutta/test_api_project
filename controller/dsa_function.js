@@ -1,29 +1,28 @@
-import mysql from "mysql2/promise"
+import { db } from "../db/connection.js";
 import dotenv from "dotenv"
 dotenv.config()
 
-const db = await mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB
-})
+// const db = await mysql.createConnection({
+//     host: process.env.DB_HOST,
+//     user: process.env.DB_USER,
+//     password: process.env.DB_PASSWORD,
+//     database: process.env.DB
+// })
+
+
 // Get the data accordingly only need id for params
 
 export const getDsa = async (req, res) => {
     const { id } = req.params
     try {
-
-    const [checkId] = await db.execute(" SELECT id FROM dsaTable WHERE id =?", [id])
-
-    if (checkId.length === 0) {
-        console.log("hit this");
+    const [rows] = await db.execute("SELECT *FROM dsaTable WHERE id =?", [id]);
+    if(rows.length ===0 ){
+         console.log("hit this");
         return res.status(404).json({
             status: false,
             message: "Id not found"
         })
     }
-    const [rows] = await db.execute("SELECT *FROM dsaTable WHERE id =?", [id]);
         return res.status(200).json({
             status: true,
             id: id,
@@ -41,8 +40,8 @@ export const getDsa = async (req, res) => {
 // For inserting a row need questino and isSolve
 
 export const createDsa = async (req, res) => {
-    const { questino, isSolve} = req.body
-    if (!questino || !isSolve) {
+    const { question, isSolve} = req.body
+    if (!question || isSolve === undefined) {
         return res.status(400).json({
             status: false,
             message: "You've not filled all the attributes"
@@ -50,8 +49,8 @@ export const createDsa = async (req, res) => {
     }
     try {
         const [result] = await db.execute(
-            "INSERT INTO dsaTable (questino, isSolve) VALUES (?, ?)",
-            [questino, isSolve]
+            "INSERT INTO dsaTable (question, isSolve) VALUES (?, ?)",
+            [question, isSolve]
         )
         res.status(201).json({
             status: true,
